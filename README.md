@@ -1,41 +1,34 @@
 # Python-Based Energy and Exergy Analysis of a Recuperative Rankine Cycle
 
-This repository contains the Python lab work submitted for **ESE 4116** at the **Department of Energy Science and Engineering, Khulna University of Engineering & Technology (KUET)** in November 2025.
+This repository contains Python laboratory coursework completed for **ESE 4116** at the Department of Energy Science and Engineering, Khulna University of Engineering & Technology (KUET), November 2025.
 
-The submitted report studies a recuperative Rankine-cycle arrangement and includes the cycle schematic, thermodynamic balance equations, a CoolProp-based Python calculation, state-point and cycle-performance tables, and T–s and P–v diagrams.
+The submitted report studies a **recuperative Rankine-cycle arrangement using water as the working fluid**. The report's title refers to an Organic Rankine Cycle (ORC), but the problem statement and the CoolProp calculation use water. The repository therefore uses the neutral term *recuperative Rankine cycle* and does not classify this calculation as an ORC model.
 
-## Repository contents
+## Contents
 
-```text
-.
-├── README.md
-├── requirements.txt
-├── report/
-│   └── Python_Lab_Report_Extracted.md
-└── src/
-    └── recuperative_orc_analysis.py
-```
+- `src/recuperative_orc_analysis.py` — formatted transcription of the Python code printed in the submitted report.
+- `report/Python_Lab_Report_Extracted.md` — text and tabulated results extracted from the submitted report.
+- `requirements.txt` — Python dependency.
 
-## Run the Python calculation
+The extracted report does not reproduce the original PDF layout or embedded figures.
 
-Install the dependency:
+## Run the calculation
+
+From the repository root:
 
 ```bash
 python -m pip install -r requirements.txt
-```
-
-Run the script from the repository root:
-
-```bash
 python src/recuperative_orc_analysis.py
 ```
 
-The script uses **CoolProp** for water-property calculations and prints state-point properties, heat and work terms, entropy-generation terms, and the efficiencies.
+The script uses CoolProp for water-property calculations and prints state-point properties, heat and work terms, entropy-generation terms, and cycle efficiencies.
 
-## Technical notes
+## Technical status and limitations
 
-The PDF title describes an **Organic Rankine Cycle**, while the problem statement and Python code specify **water** as the working fluid. The submitted result table reports an exergy efficiency above 100% and negative total/recuperator entropy generation. These values warrant a thermodynamic-model and balance-equation review before they are treated as validated engineering results.
+The submitted result table reports an exergy efficiency above 100% and negative total and recuperator entropy generation. These are thermodynamic consistency warnings. The numerical results are preserved as submitted; they have **not** been silently corrected or presented as validated performance.
 
-`src/recuperative_orc_analysis.py` is a transcription of the code printed in the submitted report. Line wrapping and formatting were repaired so the code is syntactically valid; the calculation method and equations have not been independently corrected.
+The script is a transcription of the code printed in the submitted report. Formatting and line wrapping were repaired so that the file is syntactically valid, but the equations and calculation method have not been independently corrected. A proper technical revision would require checking the state-point definitions, mass and energy balances, property calls, and entropy-generation calculations against the original assignment and report.
 
-`report/Python_Lab_Report_Extracted.md` preserves the report's textual content and tabulated results. It does not reproduce the original PDF page layout or embedded figures.
+## Academic context
+
+This is an undergraduate laboratory/coursework project, not an independently validated research model. The repository is retained as a record of the calculation and its current technical limitations.
